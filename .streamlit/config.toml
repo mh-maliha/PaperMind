@@ -1,0 +1,13 @@
+[server]
+maxUploadSize = 50
+
+[theme]
+primaryColor = "#1F4E79"
+font = "sans serif"
+
+[client]
+# "type" shows the error type only; use "full" while developing locally
+showErrorDetails = "type"
+
+[browser]
+gatherUsageStats = false

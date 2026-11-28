@@ -1,0 +1,5 @@
+# Full local install: adds semantic search. PaperMind falls back gracefully without these.
+# Note: sentence-transformers pulls in PyTorch (a large download), so it is not used for hosting.
+-r requirements.txt
+sentence-transformers>=3.0  # semantic embeddings (all-MiniLM-L6-v2, runs on CPU; ~90 MB model download)
+chromadb>=0.5               # persistent vector database
