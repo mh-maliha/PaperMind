@@ -78,6 +78,8 @@ PaperMind/
 ├── config.py                   # settings: env > .env > data/settings.json > defaults
 ├── pages/                      # dashboard, upload, library, analysis, comparison,
 │                               # research_chat, research_gaps, report_generator, settings
+├── assets/                     # logo, favicon, styles.css (design system components)
+├── .streamlit/config.toml      # theme: colours, Inter font, radii, chart palette
 ├── core/
 │   ├── pdf_processor.py        # PyMuPDF/pdfplumber/pypdf, two-column order, sections, page-mapped sentences
 │   ├── ocr_processor.py        # Tesseract OCR for low-text pages
@@ -102,7 +104,7 @@ PaperMind/
 │   └── chatbot.py              # intent routing, cited answers, LLM mode with verification
 ├── database/                   # SQLite schema, typed models, repository (all SQL lives here)
 ├── reports/                    # report model, PDF (ReportLab), DOCX (python-docx), BibTeX/RIS/Excel
-├── utils/                      # validators, helpers, Streamlit UI components, per-session workspaces
+├── utils/                      # validators, helpers, UI components (utils/ui.py), per-session workspaces
 ├── tests/                      # pytest suite + synthetic paper generator
 └── data/                       # your papers, database and vector index (git-ignored)
 ```

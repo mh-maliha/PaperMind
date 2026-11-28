@@ -1,13 +1,54 @@
 [server]
 maxUploadSize = 50
 
-[theme]
-primaryColor = "#1F4E79"
-font = "sans serif"
-
 [client]
 # "type" shows the error type only; use "full" while developing locally
 showErrorDetails = "type"
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+# ---------------------------------------------------------------- design system
+# "Modern Academic Workspace": forest green on warm off-white. Component-level
+# refinements live in assets/styles.css (loaded by utils/ui.apply_theme).
+[theme]
+base = "light"
+primaryColor = "#244B3C"
+backgroundColor = "#F7F8F5"
+secondaryBackgroundColor = "#F0F3EF"
+textColor = "#202923"
+linkColor = "#244B3C"
+linkUnderline = false
+borderColor = "#E5EAE5"
+dataframeBorderColor = "#E5EAE5"
+dataframeHeaderBackgroundColor = "#F3F6F2"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "10px"
+buttonRadius = "8px"
+baseFontSize = 15
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+headingFontSizes = ["1.75rem", "1.35rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 650
+codeBackgroundColor = "#EAF1EC"
+codeTextColor = "#19382D"
+greenColor = "#2E6B4F"
+greenBackgroundColor = "#EAF1EC"
+blueColor = "#3E6A7A"
+blueBackgroundColor = "#EDF3F4"
+chartCategoricalColors = ["#244B3C", "#8FAE9B", "#C08B3E", "#5E7F8C", "#A65E4E", "#6F8F4E", "#B9C7BD", "#7A6A8F"]
+chartSequentialColors = ["#EAF1EC", "#D3E2D8", "#BBD1C3", "#A2BFAE", "#8FAE9B", "#6E9480", "#527A66", "#3B624F", "#2C5544", "#244B3C"]
+
+[theme.sidebar]
+backgroundColor = "#19382D"
+secondaryBackgroundColor = "#244B3C"
+textColor = "#E4ECE6"
+primaryColor = "#8FAE9B"
+linkColor = "#CFE0D4"
+borderColor = "#2D5444"
+codeBackgroundColor = "#244B3C"
+codeTextColor = "#E4ECE6"

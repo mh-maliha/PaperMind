@@ -76,7 +76,8 @@ def make_stub(chat_question: str | None = None, button_labels_true: set[str] | N
 
     for name in ["title", "header", "subheader", "markdown", "write", "caption", "info", "success", "warning",
                  "code", "divider", "json", "text", "latex", "image", "set_page_config", "page_link", "toast",
-                 "bar_chart", "scatter_chart", "line_chart", "plotly_chart", "balloons"]:
+                 "bar_chart", "scatter_chart", "line_chart", "plotly_chart", "balloons", "html", "badge",
+                 "link_button", "logo"]:
         setattr(st, name, rec(name))
 
     def error(*a, **k):
@@ -136,6 +137,14 @@ def make_stub(chat_question: str | None = None, button_labels_true: set[str] | N
         options = list(options)
         return options[index] if options else None
     st.selectbox = selectbox
+
+    def choice(label, options, *a, default=None, selection_mode="single", **k):
+        options = list(options)
+        if default is not None:
+            return default
+        return [] if selection_mode == "multi" else (options[0] if options else None)
+    st.pills = choice
+    st.segmented_control = choice
 
     def multiselect(label, options, default=None, key=None, *a, **k):
         options = list(options)

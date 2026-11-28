@@ -7,18 +7,18 @@ from ai_engine.llm_client import DEFAULT_MODELS, LLMConfig, health_check, list_o
 from config import DATA_DIR, DB_PATH, PUBLIC_MODE, SESSION_TTL_HOURS, get_settings
 from core.ocr_processor import is_available as ocr_ok
 from core.pdf_processor import available_backends
-from utils.ui import reset_services, services
+from utils.ui import page_header, reset_services, section, services
 
 svc = services()
 # Public mode: settings belong to this browser session only and are never written to disk.
 s = svc.settings if PUBLIC_MODE else get_settings()
-st.title("⚙️ Settings")
+page_header("Settings", "Language model, document processing, search and system status.", eyebrow="System")
 if PUBLIC_MODE:
-    st.info(f"🔒 **Public demo.** Your papers and settings are private to this browser session and are deleted "
-            f"after {SESSION_TTL_HOURS:g} hours of inactivity. Don't upload confidential documents.")
+    st.info(f"**Public demo.** Your papers and settings are private to this browser session and are deleted "
+            f"after {SESSION_TTL_HOURS:g} hours of inactivity. Don't upload confidential documents.", icon=":material/lock:")
 
 # ---------------------------------------------------------------- LLM
-st.subheader("🤖 Language model (optional)")
+section("Language model", "Optional. Adds AI-written summaries, critiques and chat answers.")
 if PUBLIC_MODE:
     st.caption("PaperMind works fully without an LLM. To add AI-written summaries and chat answers, paste your own "
                "OpenAI or Anthropic API key. It is kept only in this browser session's memory and is never saved.")
@@ -57,14 +57,14 @@ c1, c2 = st.columns(2)
 temperature = c1.slider("Temperature", 0.0, 1.0, float(s.llm.temperature), 0.05)
 max_tokens = c2.number_input("Max output tokens", 200, 8000, int(s.llm.max_tokens), 100)
 
-if st.button("Test connection", disabled=prov == "none"):
+if st.button("Test connection", disabled=prov == "none", icon=":material/network_check:"):
     cfg = LLMConfig(prov, api_key, model, base_url, temperature, int(max_tokens), 60)
     with st.spinner("Contacting model…"):
         ok, msg = health_check(cfg)
     (st.success if ok else st.error)(f"{'Connected' if ok else 'Failed'}: {msg}")
 
 # ---------------------------------------------------------------- processing
-st.subheader("📄 Processing")
+section("Document processing", "PDF extraction, OCR and how text is split for search.")
 backends = available_backends()
 c1, c2 = st.columns(2)
 pdf_backend = c1.selectbox("PDF engine", ["auto"] + backends,
@@ -78,14 +78,14 @@ chunk_size = c1.number_input("Chunk size (chars)", 300, 4000, int(s.chunk_size),
 chunk_overlap = c2.number_input("Chunk overlap (chars)", 0, 1000, int(s.chunk_overlap), 50)
 retrieval_k = c3.number_input("Passages per answer", 2, 20, int(s.retrieval_k))
 
-st.subheader("🔎 Search & embeddings")
+section("Search & embeddings")
 c1, c2 = st.columns(2)
 # In public mode the model is fixed so visitors can't make the server download arbitrary models.
 emb_model = c1.text_input("Sentence-Transformers model", s.embedding_model, disabled=PUBLIC_MODE)
 vector_backend = c2.selectbox("Vector store", ["auto", "chroma", "local"],
                               index=["auto", "chroma", "local"].index(s.vector_backend))
 
-if st.button("💾 Save settings", type="primary"):
+if st.button("Save settings", type="primary", icon=":material/save:"):
     s.llm.provider, s.llm.model, s.llm.base_url = prov, model, base_url
     s.llm.temperature, s.llm.max_tokens = temperature, int(max_tokens)
     s.pdf_backend, s.enable_ocr, s.ocr_language = pdf_backend, enable_ocr, ocr_lang
@@ -106,7 +106,7 @@ if st.button("💾 Save settings", type="primary"):
     st.rerun()
 
 # ---------------------------------------------------------------- status
-st.subheader("🩺 System status")
+section("System status", "What is installed and active in this environment.")
 
 
 def _has(mod: str) -> bool:
@@ -127,7 +127,7 @@ if not PUBLIC_MODE:
     rows.append(("Database", str(DB_PATH)))
 st.table({"Component": [r[0] for r in rows], "Status": [r[1] for r in rows]})
 
-with st.expander("⚠️ Danger zone"):
+with st.expander("Danger zone", icon=":material/warning:"):
     if PUBLIC_MODE:
         st.caption("Deletes the papers, analyses and search index in this browser session.")
         if st.checkbox("I understand this deletes all my papers in this session"):
